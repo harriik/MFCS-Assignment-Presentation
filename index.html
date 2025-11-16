@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematical Foundations of Computer Science (MFCS)</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MFCS Learning Portal</h1>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">MCQ Practice <span class="dropdown-arrow">▼</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" data-topic="setTheory">Set Theory</a></li>
+                        <li><a href="#" data-topic="relations">Relations</a></li>
+                        <li><a href="#" data-topic="functions">Functions</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Resources <span class="dropdown-arrow">▼</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" data-resource="setTheory">Set Theory</a></li>
+                        <li><a href="#" data-resource="relations">Relations</a></li>
+                        <li><a href="#" data-resource="functions">Functions</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="visualizer-link">Visualizer</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home-section" class="content-section active">
+            <div class="container">
+                <div class="welcome-card">
+                    <h2>Welcome to MFCS Learning Portal</h2>
+                    <p>Explore Mathematical Foundations of Computer Science through interactive learning tools, practice questions, and comprehensive resources.</p>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <h3>Set Theory</h3>
+                            <p>Laws of set theory, Partition, Min sets, Principle of inclusion and exclusion</p>
+                        </div>
+                        <div class="topic-card">
+                            <h3>Relations</h3>
+                            <p>Properties of relations, Closure operations</p>
+                        </div>
+                        <div class="topic-card">
+                            <h3>Functions</h3>
+                            <p>Injective, Surjective, Bijective functions, Composition, Identity, Inverse</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MCQ Practice Section -->
+        <section id="mcq-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="mcq-title">MCQ Practice</h2>
+                    <p id="mcq-subtitle">Select a topic from the navigation menu to start practicing</p>
+                </div>
+                <div id="mcq-container" class="mcq-container">
+                    <!-- MCQs will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="resources-title">Resources</h2>
+                    <p id="resources-subtitle">Select a topic from the navigation menu to view resources</p>
+                </div>
+                <div id="resources-container" class="resources-container">
+                    <!-- Resources will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Venn Diagram Visualizer Section -->
+        <section id="visualizer-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Venn Diagram Visualizer</h2>
+                    <p>Visualize set operations with interactive Venn diagrams</p>
+                </div>
+                <div class="visualizer-wrapper">
+                    <div class="visualizer-controls">
+                        <div class="input-group">
+                            <label for="setA">Set A (comma-separated):</label>
+                            <input type="text" id="setA" placeholder="e.g., 1, 2, 3, 4, 5">
+                        </div>
+                        <div class="input-group">
+                            <label for="setB">Set B (comma-separated):</label>
+                            <input type="text" id="setB" placeholder="e.g., 4, 5, 6, 7, 8">
+                        </div>
+                        <div class="input-group">
+                            <label for="universe">Universe U (comma-separated):</label>
+                            <input type="text" id="universe" placeholder="e.g., 1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
+                        </div>
+                        <div class="button-group">
+                            <button id="compute-btn" class="btn btn-primary">Compute</button>
+                            <button id="reset-btn" class="btn btn-secondary">Reset</button>
+                        </div>
+                    </div>
+                    <div class="venn-diagram-container">
+                        <div class="venn-diagram">
+                            <div class="venn-circle circle-a" id="circle-a">
+                                <div class="circle-label">A</div>
+                                <div class="circle-content" id="content-a"></div>
+                            </div>
+                            <div class="venn-circle circle-b" id="circle-b">
+                                <div class="circle-label">B</div>
+                                <div class="circle-content" id="content-b"></div>
+                            </div>
+                            <div class="venn-intersection" id="intersection">
+                                <div class="intersection-content" id="content-intersection"></div>
+                            </div>
+                            <div class="venn-outside" id="outside">
+                                <div class="outside-content" id="content-outside"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="legend">
+                        <h3>Legend</h3>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: rgba(74, 144, 226, 0.3);"></span>
+                                <span>A - B (Left circle only)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: rgba(226, 74, 74, 0.3);"></span>
+                                <span>B - A (Right circle only)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: rgba(147, 51, 234, 0.4);"></span>
+                                <span>A ∩ B (Intersection)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: rgba(156, 163, 175, 0.3);"></span>
+                                <span>U - (A ∪ B) (Outside)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="results-panel" id="results-panel">
+                        <h3>Computed Results</h3>
+                        <div id="results-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2025 MFCS Learning Tool. Educational Purpose Only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
