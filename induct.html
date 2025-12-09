@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathematical Induction - MFCS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      padding: 2rem 0;
+    }
+
+    .app-header {
+      padding: 2rem 0 1.5rem;
+      text-align: center;
+      color: white;
+    }
+
+    .app-header h1 {
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .app-header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 1rem;
+    }
+
+    .card {
+      border-radius: 20px;
+      border: none;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      background: white;
+    }
+
+    .expression-input {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      transition: border-color 0.3s ease;
+    }
+
+    .expression-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-control, .form-select {
+      padding: 0.75rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      transition: border-color 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-control:focus, .form-select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      font-size: 0.9rem;
+      color: white;
+      font-weight: 500;
+    }
+
+    .subtle-text {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .divider-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    .example-badge {
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+      padding: 0.75rem 1rem;
+      background: #f9fafb;
+      border: 2px solid #e5e7eb !important;
+    }
+
+    .example-badge:hover {
+      border-color: #667eea !important;
+      background: rgba(102, 126, 234, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .law-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #667eea;
+    }
+
+    .summary-chip {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .summary-chip.base-ok {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      border: 2px solid #10b981;
+    }
+
+    .summary-chip.base-fail {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      border: 2px solid #ef4444;
+    }
+
+    .summary-chip.step-ok {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      border: 2px solid #10b981;
+    }
+
+    .summary-chip.step-fail {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      border: 2px solid #ef4444;
+    }
+
+    .badge-global-ok {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 2px solid #10b981;
+    }
+
+    .badge-global-fail {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 2px solid #ef4444;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-outline-secondary {
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: white;
+      color: white;
+    }
+
+    .truth-table-wrapper {
+      max-height: 260px;
+      overflow: auto;
+      border-radius: 12px;
+      border: 2px solid #e5e7eb;
+      background: #ffffff;
+    }
+
+    table thead {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      z-index: 1;
+    }
+
+    table thead th {
+      font-weight: 600;
+      padding: 1rem;
+    }
+
+    table tbody td {
+      padding: 0.75rem 1rem;
+    }
+
+    code {
+      font-size: 0.9em;
+      background: #f9fafb;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      color: #667eea;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+      color: #764ba2;
+    }
+
+    @media (max-width: 768px) {
+      .app-header h1 {
+        font-size: 2rem;
+      }
+      .back-btn {
+        position: static;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-btn">← Back to Portal</a>
+  <div class="container py-2">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>Mathematical Induction</h1>
+      <p class="text-muted mb-1">
+        Explore proofs of statements P(n) using Base Case, Inductive Hypothesis, and Inductive Step.
+      </p>
+      <span class="pill-label">
+        <span class="me-1">Syntax:</span>
+        n, numbers, +, -, *, /, %, ^, parentheses
+      </span>
+    </header>
+
+    <div class="row g-4">
+      <!-- Left: Concept Explanation -->
+      <div class="col-lg-5">
+        <div class="card p-4 h-100">
+          <h5 class="mb-3">What is Mathematical Induction?</h5>
+          <p class="mb-2">
+            Mathematical Induction is a proof technique to show a statement
+            <code>P(n)</code> is true for all natural numbers (1, 2, 3, ...). It works like a line of
+            dominoes: push the first one, and make sure every domino knocks the next.
+          </p>
+
+          <ol class="small mb-3">
+            <li><strong>Base Case:</strong> Prove the statement holds for the first value, usually n = 1.</li>
+            <li>
+              <strong>Inductive Hypothesis:</strong> Assume it holds for an arbitrary k:
+              <code>P(k)</code>.
+            </li>
+            <li>
+              <strong>Inductive Step:</strong> Using that assumption, prove it holds for k+1:
+              <code>P(k+1)</code>.
+            </li>
+          </ol>
+
+          <p class="small mb-1">
+            In the inductive step, you usually:
+          </p>
+          <ol class="small mb-3">
+            <li>Write down <code>P(k)</code> (the assumption).</li>
+            <li>Write down the target form <code>P(k+1)</code>.</li>
+            <li>Start from the <strong>LHS of P(k+1)</strong>.</li>
+            <li>Use the hypothesis to substitute parts with the formula from <code>P(k)</code>.</li>
+            <li>Algebraically simplify until you reach the RHS of <code>P(k+1)</code>.</li>
+          </ol>
+
+          <div class="subtle-text">
+            This tool helps you structure those steps and numerically test the pattern for many n.
+            The algebraic manipulation itself is still done by you.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Induction Assistant -->
+      <div class="col-lg-7">
+        <!-- Input Card -->
+        <div class="card p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Induction Proof Assistant</h5>
+            <span id="globalBadge" class="badge px-3 py-2" style="display:none;"></span>
+          </div>
+
+          <form id="inductionForm" novalidate>
+            <div class="mb-3">
+              <label for="lhsInput" class="form-label">P(n) – Left Hand Side LHS(n)
+                <span class="ms-1" data-bs-toggle="tooltip" title="Type your formula using n, +, -, *, /, ^, parentheses">❓</span>
+              </label>
+              <div class="input-group mb-1">
+                <input
+                  type="text"
+                  id="lhsInput"
+                  class="form-control expression-input"
+                  placeholder="e.g. n*(n+1)/2"
+                  required
+                  autocomplete="off"
+                />
+                <button class="btn btn-outline-secondary" type="button" id="lhsBuilderBtn" title="Open formula builder">🧮</button>
+              </div>
+              <div class="invalid-feedback">
+                Check LHS syntax, operators, and parentheses.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="rhsInput" class="form-label">P(n) – Right Hand Side RHS(n)
+                <span class="ms-1" data-bs-toggle="tooltip" title="Type your formula using n, +, -, *, /, ^, parentheses">❓</span>
+              </label>
+              <div class="input-group mb-1">
+                <input
+                  type="text"
+                  id="rhsInput"
+                  class="form-control expression-input"
+                  placeholder="e.g. (n^2 + n)/2"
+                  required
+                  autocomplete="off"
+                />
+                <button class="btn btn-outline-secondary" type="button" id="rhsBuilderBtn" title="Open formula builder">🧮</button>
+              </div>
+              <div class="invalid-feedback">
+                Check RHS syntax, operators, and parentheses.
+              </div>
+            </div>
+
+            <!-- Formula Builder Modal -->
+            <div class="modal fade" id="formulaBuilderModal" tabindex="-1" aria-labelledby="formulaBuilderLabel" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="formulaBuilderLabel">Formula Builder</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                    <div class="mb-2">Click buttons to insert symbols:</div>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                      <button type="button" class="btn btn-light builder-btn">n</button>
+                      <button type="button" class="btn btn-light builder-btn">+</button>
+                      <button type="button" class="btn btn-light builder-btn">-</button>
+                      <button type="button" class="btn btn-light builder-btn">*</button>
+                      <button type="button" class="btn btn-light builder-btn">/</button>
+                      <button type="button" class="btn btn-light builder-btn">^</button>
+                      <button type="button" class="btn btn-light builder-btn">(</button>
+                      <button type="button" class="btn btn-light builder-btn">)</button>
+                    </div>
+                    <input type="text" id="builderInput" class="form-control mb-2" />
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="builderApplyBtn">Apply</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <label for="baseInput" class="form-label">Base value n₀</label>
+                <input
+                  type="number"
+                  id="baseInput"
+                  class="form-control"
+                  value="1"
+                  step="1"
+                  min="1"
+                  autocomplete="off"
+                  placeholder="e.g. 1"
+                />
+                <div class="invalid-feedback">
+                  Enter a valid integer base (e.g. 1).
+                </div>
+              </div>
+              <div class="col-6">
+                <label for="rangeSelect" class="form-label">k values to test</label>
+                <select id="rangeSelect" class="form-select">
+                  <option value="4">4 values</option>
+                  <option value="6" selected>6 values</option>
+                  <option value="8">8 values</option>
+                  <option value="10">10 values</option>
+                </select>
+                <div class="subtle-text mt-1">
+                  We'll test k from n₀ up to n₀ + (count − 1).
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-2">
+              Run Induction Analysis
+            </button>
+
+            <div id="errorBox" class="text-danger small mt-2" style="display:none;"></div>
+          </form>
+
+          <div class="mt-3 mb-2 d-flex justify-content-between align-items-center">
+            <span class="divider-label">Quick example</span>
+            <span class="subtle-text">Click to auto-fill</span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="n*(n+1)/2"
+              data-rhs="(n^2 + n)/2"
+              data-base="1"
+            >
+              <span class="law-name d-block">Sum 1 + 2 + ... + n</span>
+              n(n+1)/2 = (n²+n)/2
+            </span>
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="n^2"
+              data-rhs="n*n"
+              data-base="1"
+            >
+              <span class="law-name d-block">Square: n²</span>
+              n^2 = n*n
+            </span>
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="2^n"
+              data-rhs="Math.pow(2,n)"
+              data-base="1"
+            >
+              <span class="law-name d-block">Powers of 2</span>
+              2^n = Math.pow(2,n)
+            </span>
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="n*(n+1)*(n+2)/6"
+              data-rhs="(n^3 + 3*n^2 + 2*n)/6"
+              data-base="1"
+            >
+              <span class="law-name d-block">Sum of first n cubes</span>
+              n(n+1)(n+2)/6 = (n³+3n²+2n)/6
+            </span>
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="n!"
+              data-rhs="(n==0?1:n*arguments.callee(n-1))"
+              data-base="0"
+            >
+              <span class="law-name d-block">Factorial</span>
+              n! = n*...*1
+            </span>
+          </div>
+        </div>
+
+        <!-- Step-by-step Card -->
+        <div class="card p-4 mb-4">
+          <h5 class="mb-3">Induction Steps</h5>
+
+          <!-- Base Step -->
+          <div class="mb-3">
+            <h6 class="mb-1">1. Base Step: Check P(n₀)</h6>
+            <div id="baseChip" class="summary-chip base-ok">
+              Base case not checked yet.
+            </div>
+            <div id="baseDetails" class="small subtle-text mt-1"></div>
+          </div>
+
+          <hr />
+
+          <!-- Inductive Hypothesis -->
+          <div class="mb-3">
+            <h6 class="mb-1">2. Inductive Hypothesis: Assume P(k)</h6>
+            <div id="pkText" class="small">
+              P(k): –
+            </div>
+          </div>
+
+          <hr />
+
+          <!-- Inductive Step -->
+          <div>
+            <h6 class="mb-1">3. Inductive Step: Prove P(k) ⇒ P(k+1)</h6>
+            <div class="mb-2">
+              <div class="small fw-semibold">Goal (P(k+1)):</div>
+              <div id="pk1GoalText" class="small">
+                P(k+1): –
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="small fw-semibold">Start from LHS of P(k+1):</div>
+              <div id="pk1LhsText" class="small">
+                LHS(k+1): –
+              </div>
+            </div>
+            <div class="small subtle-text">
+              Use the expression for P(k) to substitute, then simplify algebraically until you
+              reach the RHS of P(k+1). This tool gives you the structure and tests numeric
+              patterns, but you do the algebra.
+            </div>
+          </div>
+        </div>
+
+        <!-- Truth Tables Card -->
+        <div class="card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Numeric Check</h5>
+            <span id="rangeInfo" class="subtle-text"></span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <h6 class="small">Values of P(n)</h6>
+              <div class="truth-table-wrapper">
+                <table class="table table-sm table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">n</th>
+                      <th scope="col">LHS(n)</th>
+                      <th scope="col">RHS(n)</th>
+                      <th scope="col">P(n)?</th>
+                    </tr>
+                  </thead>
+                  <tbody id="truthTablePn">
+                    <!-- Filled by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <h6 class="small">Induction Chain: P(k) ⇒ P(k+1)</h6>
+              <div class="truth-table-wrapper">
+                <table class="table table-sm table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">k</th>
+                      <th scope="col">P(k)</th>
+                      <th scope="col">P(k+1)</th>
+                      <th scope="col">P(k) ⇒ P(k+1)?</th>
+                    </tr>
+                  </thead>
+                  <tbody id="truthTableChain">
+                    <!-- Filled by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="stepSummaryChip" class="summary-chip step-ok mt-3">
+            Inductive step not evaluated yet.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div
+      id="liveToast"
+      class="toast align-items-center text-bg-danger border-0"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage"></div>
+        <button
+          type="button"
+          class="btn-close btn-close-white me-2 m-auto"
+          data-bs-dismiss="toast"
+          aria-label="Close"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+        // Dark mode toggle
+        document.addEventListener("DOMContentLoaded", function() {
+          const darkToggle = document.getElementById("darkModeToggle");
+          darkToggle.addEventListener("click", function() {
+            document.body.classList.toggle("bg-dark");
+            document.body.classList.toggle("text-light");
+            document.querySelectorAll('.card').forEach(card => card.classList.toggle('bg-dark'));
+            document.querySelectorAll('.card').forEach(card => card.classList.toggle('text-light'));
+            darkToggle.textContent = document.body.classList.contains("bg-dark") ? "☀️ Light Mode" : "🌙 Dark Mode";
+          });
+          // Enable tooltips
+          var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+          tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+          });
+        });
+
+        // Formula builder modal logic
+        document.addEventListener("DOMContentLoaded", function() {
+          let builderTarget = null;
+          const builderModal = new bootstrap.Modal(document.getElementById('formulaBuilderModal'));
+          const builderInput = document.getElementById('builderInput');
+          document.getElementById('lhsBuilderBtn').onclick = function() {
+            builderTarget = document.getElementById('lhsInput');
+            builderInput.value = builderTarget.value;
+            builderModal.show();
+          };
+          document.getElementById('rhsBuilderBtn').onclick = function() {
+            builderTarget = document.getElementById('rhsInput');
+            builderInput.value = builderTarget.value;
+            builderModal.show();
+          };
+          document.querySelectorAll('.builder-btn').forEach(btn => {
+            btn.onclick = function() {
+              builderInput.value += btn.textContent;
+              builderInput.focus();
+            };
+          });
+          document.getElementById('builderApplyBtn').onclick = function() {
+            if (builderTarget) builderTarget.value = builderInput.value;
+            builderModal.hide();
+          };
+        });
+    /********************************
+     * Expression validation & eval *
+     ********************************/
+
+    function validateExpressionSyntax(expr) {
+      if (!expr || expr.trim() === "") {
+        return "Expression is empty.";
+      }
+
+      // Only: digits, n, operators, dot, spaces, parentheses
+      const allowed = /^[0-9n+\-*/().^% \t]+$/i;
+      if (!allowed.test(expr)) {
+        return "Invalid characters. Use only n, digits, + - * / % ^ and parentheses.";
+      }
+
+      // Parentheses balance
+      let balance = 0;
+      for (const ch of expr) {
+        if (ch === "(") balance++;
+        else if (ch === ")") {
+          balance--;
+          if (balance < 0) return "Parentheses are not balanced (extra closing bracket).";
+        }
+      }
+      if (balance !== 0) {
+        return "Parentheses are not balanced.";
+      }
+
+      return null;
+    }
+
+    function normalizeExpression(expr) {
+      return expr.replace(/\^/g, "**");
+    }
+
+    function makeSafeFunction(expr) {
+      const jsExpr = normalizeExpression(expr);
+      try {
+        const fn = new Function("n", "return " + jsExpr + ";");
+        return fn;
+      } catch (err) {
+        throw new Error("Syntax error in expression.");
+      }
+    }
+
+    function evaluateAt(fn, n, label) {
+      try {
+        const val = fn(n);
+        if (!Number.isFinite(val)) {
+          throw new Error(label + " becomes non-finite (NaN/Infinity) at n = " + n);
+        }
+        return val;
+      } catch (err) {
+        throw new Error(label + " error at n = " + n + ": " + err.message);
+      }
+    }
+
+    function formatNumber(x) {
+      if (!Number.isFinite(x)) return "NaN";
+      if (Math.abs(x) > 1e9) return x.toExponential(4);
+      if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x));
+      return x.toFixed(6).replace(/0+$/,"").replace(/\.$/,"");
+    }
+
+    function approxEqual(a, b, eps = 1e-9) {
+      return Math.abs(a - b) < eps;
+    }
+
+    function replaceN(expr, symbol) {
+      return expr.replace(/n/g, symbol);
+    }
+
+    /***********************
+     * UI & main logic     *
+     ***********************/
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("inductionForm");
+      const lhsInput = document.getElementById("lhsInput");
+      const rhsInput = document.getElementById("rhsInput");
+      const baseInput = document.getElementById("baseInput");
+      const rangeSelect = document.getElementById("rangeSelect");
+
+      const errorBox = document.getElementById("errorBox");
+      const baseChip = document.getElementById("baseChip");
+      const baseDetails = document.getElementById("baseDetails");
+      const pkText = document.getElementById("pkText");
+      const pk1GoalText = document.getElementById("pk1GoalText");
+      const pk1LhsText = document.getElementById("pk1LhsText");
+      const truthTablePn = document.getElementById("truthTablePn");
+      const truthTableChain = document.getElementById("truthTableChain");
+      const stepSummaryChip = document.getElementById("stepSummaryChip");
+      const globalBadge = document.getElementById("globalBadge");
+      const rangeInfo = document.getElementById("rangeInfo");
+
+      const toastEl = document.getElementById("liveToast");
+      const toastMsg = document.getElementById("toastMessage");
+      const toastInstance = bootstrap.Toast.getOrCreateInstance(toastEl);
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastInstance.show();
+      }
+
+      function setInvalid(inputEl) {
+        inputEl.classList.add("is-invalid");
+      }
+
+      function clearInvalid() {
+        lhsInput.classList.remove("is-invalid");
+        rhsInput.classList.remove("is-invalid");
+        baseInput.classList.remove("is-invalid");
+      }
+
+      function resetOutputs() {
+        baseChip.textContent = "Base case not checked yet.";
+        baseChip.className = "summary-chip base-ok";
+        baseDetails.textContent = "";
+
+        pkText.textContent = "P(k): –";
+        pk1GoalText.textContent = "P(k+1): –";
+        pk1LhsText.textContent = "LHS(k+1): –";
+
+        truthTablePn.innerHTML = "";
+        truthTableChain.innerHTML = "";
+        stepSummaryChip.textContent = "Inductive step not evaluated yet.";
+        stepSummaryChip.className = "summary-chip step-ok";
+        globalBadge.style.display = "none";
+        rangeInfo.textContent = "";
+      }
+
+      function renderPnTable(rows) {
+        truthTablePn.innerHTML = "";
+        rows.forEach((row) => {
+          const tr = document.createElement("tr");
+
+          const tdN = document.createElement("td");
+          tdN.textContent = row.n;
+
+          const tdL = document.createElement("td");
+          tdL.textContent = row.lhsStr;
+
+          const tdR = document.createElement("td");
+          tdR.textContent = row.rhsStr;
+
+          const tdP = document.createElement("td");
+          tdP.textContent = row.holds ? "True" : "False";
+          tdP.className = row.holds ? "text-success fw-semibold" : "text-danger fw-semibold";
+
+          tr.appendChild(tdN);
+          tr.appendChild(tdL);
+          tr.appendChild(tdR);
+          tr.appendChild(tdP);
+          truthTablePn.appendChild(tr);
+        });
+      }
+
+      function renderChainTable(rows) {
+        truthTableChain.innerHTML = "";
+        rows.forEach((row) => {
+          const tr = document.createElement("tr");
+
+          const tdK = document.createElement("td");
+          tdK.textContent = row.k;
+
+          const tdPk = document.createElement("td");
+          tdPk.textContent = row.pk ? "True" : "False";
+          tdPk.className = row.pk ? "text-success fw-semibold" : "text-danger fw-semibold";
+
+          const tdPk1 = document.createElement("td");
+          tdPk1.textContent = row.pk1 ? "True" : "False";
+          tdPk1.className = row.pk1 ? "text-success fw-semibold" : "text-danger fw-semibold";
+
+          const tdImp = document.createElement("td");
+          tdImp.textContent = row.imp ? "✓" : "✗";
+          tdImp.className = row.imp ? "text-success fw-semibold" : "text-danger fw-semibold";
+
+          tr.appendChild(tdK);
+          tr.appendChild(tdPk);
+          tr.appendChild(tdPk1);
+          tr.appendChild(tdImp);
+          truthTableChain.appendChild(tr);
+        });
+      }
+
+      function updateFromInputs() {
+        clearInvalid();
+        errorBox.style.display = "none";
+        errorBox.textContent = "";
+        resetOutputs();
+
+        const lhsStr = lhsInput.value.trim();
+        const rhsStr = rhsInput.value.trim();
+        const baseStr = baseInput.value.trim();
+        const count = parseInt(rangeSelect.value, 10) || 0;
+
+        if (!lhsStr || !rhsStr) {
+          if (!lhsStr) setInvalid(lhsInput);
+          if (!rhsStr) setInvalid(rhsInput);
+          const msg = "Both LHS(n) and RHS(n) are required.";
+          errorBox.textContent = msg;
+          errorBox.style.display = "block";
+          showToast(msg);
+          return;
+        }
+
+        const n0 = Number(baseStr);
+        if (!Number.isInteger(n0)) {
+          setInvalid(baseInput);
+          const msg = "Base value n₀ must be an integer.";
+          errorBox.textContent = msg;
+          errorBox.style.display = "block";
+          showToast(msg);
+          return;
+        }
+
+        const lhsErr = validateExpressionSyntax(lhsStr);
+        if (lhsErr) {
+          setInvalid(lhsInput);
+          const msg = "LHS: " + lhsErr;
+          errorBox.textContent = msg;
+          errorBox.style.display = "block";
+          showToast(msg);
+          return;
+        }
+
+        const rhsErr = validateExpressionSyntax(rhsStr);
+        if (rhsErr) {
+          setInvalid(rhsInput);
+          const msg = "RHS: " + rhsErr;
+          errorBox.textContent = msg;
+          errorBox.style.display = "block";
+          showToast(msg);
+          return;
+        }
+
+        let lhsFn, rhsFn;
+        try {
+          lhsFn = makeSafeFunction(lhsStr);
+        } catch (e) {
+          setInvalid(lhsInput);
+          const msg = "LHS: " + e.message;
+          errorBox.textContent = msg;
+          errorBox.style.display = "block";
+          showToast(msg);
+          return;
+        }
+
+        try {
+          rhsFn = makeSafeFunction(rhsStr);
+        } catch (e) {
+          setInvalid(rhsInput);
+          const msg = "RHS: " + e.message;
+          errorBox.textContent = msg;
+          errorBox.style.display = "block";
+          showToast(msg);
+          return;
+        }
+
+        // Base case
+        let baseOk = false;
+        try {
+          const l0 = evaluateAt(lhsFn, n0, "LHS");
+          const r0 = evaluateAt(rhsFn, n0, "RHS");
+          baseOk = approxEqual(l0, r0);
+
+          baseChip.textContent = baseOk
+            ? `Base case holds: P(${n0}) is true.`
+            : `Base case fails: P(${n0}) is false.`;
+          baseChip.className = baseOk ? "summary-chip base-ok" : "summary-chip base-fail";
+
+          baseDetails.textContent = `At n₀ = ${n0}, LHS = ${formatNumber(l0)}, RHS = ${formatNumber(
+            r0
+          )}.`;
+        } catch (e) {
+          const msg = e.message;
+          errorBox.textContent = msg;
+          errorBox.style.display = "block";
+          showToast(msg);
+          return;
+        }
+
+        // Hypothesis text
+        const lhsK = replaceN(lhsStr, "k");
+        const rhsK = replaceN(rhsStr, "k");
+        pkText.innerHTML = `P(k): <code>${lhsK}</code> = <code>${rhsK}</code>`;
+
+        const lhsK1 = replaceN(lhsStr, "(k+1)");
+        const rhsK1 = replaceN(rhsStr, "(k+1)");
+        pk1GoalText.innerHTML = `P(k+1): <code>${lhsK1}</code> = <code>${rhsK1}</code>`;
+        pk1LhsText.innerHTML = `LHS of P(k+1): <code>${lhsK1}</code>`;
+
+        // Numeric checks
+        const rowsPn = [];
+        const rowsChain = [];
+        const nMax = n0 + count - 1;
+        let errorEval = null;
+        let chainAllImp = true;
+
+        for (let n = n0; n <= nMax + 1; n++) {
+          let ln, rn;
+          try {
+            ln = evaluateAt(lhsFn, n, "LHS");
+            rn = evaluateAt(rhsFn, n, "RHS");
+          } catch (e) {
+            errorEval = e;
+            break;
+          }
+
+          const holds = approxEqual(ln, rn);
+          rowsPn.push({
+            n,
+            lhsStr: formatNumber(ln),
+            rhsStr: formatNumber(rn),
+            holds
+          });
+        }
+
+        if (errorEval) {
+          const msg = errorEval.message;
+          errorBox.textContent = msg;
+          errorBox.style.display = "block";
+          showToast(msg);
+          return;
+        }
+
+        // Chain rows: k from n0 to n0+count-1, use rowsPn
+        for (let k = n0; k <= n0 + count - 1; k++) {
+          const rowK = rowsPn.find((r) => r.n === k);
+          const rowK1 = rowsPn.find((r) => r.n === k + 1);
+          if (!rowK || !rowK1) continue;
+
+          const pk = rowK.holds;
+          const pk1 = rowK1.holds;
+          const imp = !pk || pk1; // P(k) ⇒ P(k+1)
+          if (!imp) chainAllImp = false;
+
+          rowsChain.push({
+            k,
+            pk,
+            pk1,
+            imp
+          });
+        }
+
+        renderPnTable(rowsPn);
+        renderChainTable(rowsChain);
+        rangeInfo.textContent = `Checked n from ${n0} to ${nMax + 1}.`;
+
+        // Step summary and global badge
+        stepSummaryChip.textContent = chainAllImp
+          ? "For all tested k, whenever P(k) is true, P(k+1) is also true."
+          : "There exists a tested k where P(k) is true but P(k+1) is false.";
+        stepSummaryChip.className = chainAllImp
+          ? "summary-chip step-ok"
+          : "summary-chip step-fail";
+
+        globalBadge.style.display = "inline-block";
+        if (baseOk && chainAllImp) {
+          globalBadge.textContent = "Pattern matches induction idea for all tested values ✅";
+          globalBadge.className = "badge-global-ok px-3 py-2";
+        } else if (!baseOk) {
+          globalBadge.textContent = "Base case itself fails ❌";
+          globalBadge.className = "badge-global-fail px-3 py-2";
+        } else {
+          globalBadge.textContent = "Induction chain breaks for some tested k ❌";
+          globalBadge.className = "badge-global-fail px-3 py-2";
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        updateFromInputs();
+      });
+
+      lhsInput.addEventListener("input", () => lhsInput.classList.remove("is-invalid"));
+      rhsInput.addEventListener("input", () => rhsInput.classList.remove("is-invalid"));
+      baseInput.addEventListener("input", () => baseInput.classList.remove("is-invalid"));
+
+      // Quick example
+      document.querySelectorAll(".example-badge").forEach((badge) => {
+        badge.addEventListener("click", () => {
+          lhsInput.value = "";
+          rhsInput.value = "";
+          baseInput.value = "";
+          setTimeout(() => {
+            const lhs = badge.getAttribute("data-lhs");
+            const rhs = badge.getAttribute("data-rhs");
+            const base = badge.getAttribute("data-base") || "1";
+            lhsInput.value = lhs;
+            rhsInput.value = rhs;
+            baseInput.value = base;
+            updateFromInputs();
+          }, 50);
+        });
+      });
+
+      // Default example on load
+      lhsInput.value = "";
+      rhsInput.value = "";
+      baseInput.value = "";
+    });
+  </script>
+</body>
+</html>

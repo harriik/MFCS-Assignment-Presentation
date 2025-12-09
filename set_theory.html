@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Theory Visualizer - MFCS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      padding: 2rem 0;
+    }
+
+    .app-header {
+      padding: 2rem 0 1.5rem;
+      text-align: center;
+      color: white;
+    }
+
+    .app-header h1 {
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .app-header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 1rem;
+    }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      font-size: 0.9rem;
+      color: white;
+      font-weight: 500;
+    }
+
+    .card {
+      border-radius: 20px;
+      border: none;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      background: white;
+    }
+
+    .expression-input {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      transition: border-color 0.3s ease;
+    }
+
+    .expression-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-select {
+      padding: 0.75rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    canvas {
+      border-radius: 12px;
+      background: #f9fafb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .truth-table-wrapper {
+      max-height: 380px;
+      overflow: auto;
+      border-radius: 12px;
+      border: 2px solid #e5e7eb;
+      background: #ffffff;
+    }
+
+    table thead {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      z-index: 1;
+    }
+
+    table thead th {
+      font-weight: 600;
+      padding: 1rem;
+    }
+
+    table tbody td {
+      padding: 0.75rem 1rem;
+    }
+
+    .badge-equal {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 2px solid #10b981;
+    }
+
+    .badge-unequal {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 2px solid #ef4444;
+    }
+
+    .example-badge {
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+      padding: 0.75rem 1rem;
+      background: #f9fafb;
+      border: 2px solid #e5e7eb !important;
+    }
+
+    .example-badge:hover {
+      border-color: #667eea !important;
+      background: rgba(102, 126, 234, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .law-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #667eea;
+    }
+
+    .subtle-text {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .divider-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      color: #667eea;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+      color: #764ba2;
+    }
+
+    @media (max-width: 768px) {
+      .app-header h1 {
+        font-size: 2rem;
+      }
+      .back-btn {
+        position: static;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-btn">← Back to Portal</a>
+  <div class="container py-2">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>Set Theory Visualizer</h1>
+      <p class="text-muted mb-1">
+        Experiment with set identities using Venn diagrams and truth tables.
+      </p>
+      <span class="pill-label">
+        <span class="me-1">Syntax:</span>
+        A, B, C &middot; U (union) &middot; n (intersection) &middot; ' (complement)
+      </span>
+    </header>
+
+    <div class="row g-4">
+      <!-- Left: Input & quick examples -->
+      <div class="col-lg-5">
+        <div class="card p-4 h-100">
+          <h5 class="mb-3">Enter Identity</h5>
+
+          <form id="expressionForm" class="mb-3" novalidate>
+            <div class="mb-3">
+              <label for="lhsInput" class="form-label">LHS Expression</label>
+              <input
+                type="text"
+                id="lhsInput"
+                class="form-control expression-input"
+                placeholder="e.g. (A U B)'"
+                required
+              />
+              <div class="invalid-feedback">
+                Check LHS syntax, operators, and parentheses.
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="rhsInput" class="form-label">RHS Expression</label>
+              <input
+                type="text"
+                id="rhsInput"
+                class="form-control expression-input"
+                placeholder="e.g. A' n B'"
+                required
+              />
+              <div class="invalid-feedback">
+                Check RHS syntax, operators, and parentheses.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Number of Sets</label>
+              <select id="setCount" class="form-select">
+                <option value="2">2 sets (A, B)</option>
+                <option value="3" selected>3 sets (A, B, C)</option>
+              </select>
+              <div class="subtle-text mt-1">
+                Truth table always considers A, B, C.<br />
+                If you choose 2 sets, C is treated as always 0 (outside).
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              Visualize &amp; Check Identity
+            </button>
+
+            <div id="errorBox" class="text-danger small mt-2" style="display: none"></div>
+          </form>
+
+          <div class="mb-2 d-flex justify-content-between align-items-center">
+            <span class="divider-label">Quick laws</span>
+            <span class="subtle-text">Click to auto-fill</span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <!-- Commutative Union -->
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="A U B"
+              data-rhs="B U A"
+            >
+              <span class="law-name d-block">Commutative (U)</span>
+              A U B = B U A
+            </span>
+
+            <!-- Commutative Intersection -->
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="A n B"
+              data-rhs="B n A"
+            >
+              <span class="law-name d-block">Commutative (n)</span>
+              A n B = B n A
+            </span>
+
+            <!-- Associative Union -->
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="(A U B) U C"
+              data-rhs="A U (B U C)"
+            >
+              <span class="law-name d-block">Associative (U)</span>
+              (A U B) U C = A U (B U C)
+            </span>
+
+            <!-- Associative Intersection -->
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="(A n B) n C"
+              data-rhs="A n (B n C)"
+            >
+              <span class="law-name d-block">Associative (n)</span>
+              (A n B) n C = A n (B n C)
+            </span>
+
+            <!-- De Morgan 1 -->
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="(A U B)'"
+              data-rhs="A' n B'"
+            >
+              <span class="law-name d-block">De Morgan (U)</span>
+              (A U B)' = A' n B'
+            </span>
+
+            <!-- De Morgan 2 -->
+            <span
+              class="badge rounded-pill text-bg-light border example-badge"
+              data-lhs="(A n B)'"
+              data-rhs="A' U B'"
+            >
+              <span class="law-name d-block">De Morgan (n)</span>
+              (A n B)' = A' U B'
+            </span>
+          </div>
+
+          <hr class="my-4" />
+
+          <div>
+            <h6 class="mb-2">Allowed Syntax</h6>
+            <ul class="subtle-text mb-0">
+              <li>Variables: <code>A</code>, <code>B</code>, <code>C</code></li>
+              <li>Union: <code>U</code> or <code>∪</code></li>
+              <li>Intersection: <code>n</code> or <code>∩</code></li>
+              <li>Complement: postfix <code>'</code> (e.g. <code>A'</code>, <code>(A U B)'</code>)</li>
+              <li>Parentheses for grouping</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Venn + Truth Table -->
+      <div class="col-lg-7">
+        <div class="card p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Venn Diagram</h5>
+            <span id="equivalenceBadge" class="badge badge-equal px-3 py-2" style="display: none"></span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-semibold">LHS</span>
+                <code class="small text-muted" id="lhsPreview"></code>
+              </div>
+              <canvas id="lhsCanvas" width="320" height="260"></canvas>
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-semibold">RHS</span>
+                <code class="small text-muted" id="rhsPreview"></code>
+              </div>
+              <canvas id="rhsCanvas" width="320" height="260"></canvas>
+            </div>
+          </div>
+
+          <div class="subtle-text mt-2">
+            Circles are labelled A, B, C. Shaded region shows where the expression is true.
+          </div>
+        </div>
+
+        <div class="card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Truth Table</h5>
+            <span class="subtle-text">
+              Each row is a combination of membership in A, B, C.
+            </span>
+          </div>
+
+          <div class="truth-table-wrapper">
+            <table class="table table-sm table-hover mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">A</th>
+                  <th scope="col">B</th>
+                  <th scope="col">C</th>
+                  <th scope="col">LHS</th>
+                  <th scope="col">RHS</th>
+                  <th scope="col">Equal?</th>
+                </tr>
+              </thead>
+              <tbody id="truthTableBody">
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div
+      id="liveToast"
+      class="toast align-items-center text-bg-danger border-0"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage"></div>
+        <button
+          type="button"
+          class="btn-close btn-close-white me-2 m-auto"
+          data-bs-dismiss="toast"
+          aria-label="Close"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS bundle (needed for toast) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /***********************
+     * Tokenizer & Parser  *
+     ***********************/
+
+    function tokenize(input) {
+      const tokens = [];
+      let i = 0;
+      while (i < input.length) {
+        const ch = input[i];
+
+        if (/\s/.test(ch)) {
+          i++;
+          continue;
+        }
+
+        // Variables A, B, C
+        if (/[A-Za-z]/.test(ch)) {
+          const upper = ch.toUpperCase();
+          if (upper === "A" || upper === "B" || upper === "C") {
+            tokens.push({ type: "var", value: upper });
+          } else if (upper === "U") {
+            tokens.push({ type: "op", value: "union" });
+          } else if (upper === "N") {
+            tokens.push({ type: "op", value: "intersect" });
+          } else {
+            throw new Error("Unknown identifier: " + ch);
+          }
+          i++;
+          continue;
+        }
+
+        // Union / Intersection symbols
+        if (ch === "∪") {
+          tokens.push({ type: "op", value: "union" });
+          i++;
+          continue;
+        }
+        if (ch === "∩" || ch === "n") {
+          tokens.push({ type: "op", value: "intersect" });
+          i++;
+          continue;
+        }
+
+        // Complement: postfix '
+        if (ch === "'") {
+          tokens.push({ type: "apostrophe" });
+          i++;
+          continue;
+        }
+
+        // Prefix NOT (optional: ! or ¬)
+        if (ch === "!" || ch === "¬") {
+          tokens.push({ type: "not" });
+          i++;
+          continue;
+        }
+
+        // Parentheses
+        if (ch === "(" || ch === ")") {
+          tokens.push({ type: "paren", value: ch });
+          i++;
+          continue;
+        }
+
+        // Explicit U / n operators again (fallback)
+        if (ch === "U") {
+          tokens.push({ type: "op", value: "union" });
+          i++;
+          continue;
+        }
+        if (ch === "n") {
+          tokens.push({ type: "op", value: "intersect" });
+          i++;
+          continue;
+        }
+
+        throw new Error("Unexpected character: " + ch);
+      }
+      return tokens;
+    }
+
+    function parseExpression(str) {
+      const tokens = tokenize(str);
+      let pos = 0;
+
+      function peek() {
+        return tokens[pos] || null;
+      }
+
+      function consume() {
+        return tokens[pos++] || null;
+      }
+
+      function match(type, value) {
+        const t = peek();
+        if (!t) return false;
+        if (t.type !== type) return false;
+        if (value !== undefined && t.value !== value) return false;
+        pos++;
+        return true;
+      }
+
+      // expr   -> union
+      // union  -> intersect ( (U) intersect )*
+      // intersect -> primary ( (n) primary )*
+      // primary -> [not]* ( VAR | '(' expr ')' ) [apostrophe]*
+      function parsePrimary() {
+        let prefixNotCount = 0;
+        while (match("not")) {
+          prefixNotCount++;
+        }
+
+        let node;
+        const t = peek();
+        if (!t) throw new Error("Unexpected end of input in expression.");
+
+        if (t.type === "var") {
+          consume();
+          node = { type: "var", name: t.value };
+        } else if (t.type === "paren" && t.value === "(") {
+          consume();
+          node = parseUnion();
+          if (!match("paren", ")")) {
+            throw new Error("Missing closing parenthesis.");
+          }
+        } else {
+          throw new Error("Expected variable or '(' but found something else.");
+        }
+
+        // Postfix complement(s) like A' or (A U B)''
+        while (match("apostrophe")) {
+          node = { type: "not", child: node };
+        }
+
+        // Apply any prefix NOTs
+        for (let i = 0; i < prefixNotCount; i++) {
+          node = { type: "not", child: node };
+        }
+
+        return node;
+      }
+
+      function parseIntersect() {
+        let node = parsePrimary();
+        while (true) {
+          const t = peek();
+          if (t && t.type === "op" && t.value === "intersect") {
+            consume();
+            const right = parsePrimary();
+            node = { type: "intersect", left: node, right };
+          } else {
+            break;
+          }
+        }
+        return node;
+      }
+
+      function parseUnion() {
+        let node = parseIntersect();
+        while (true) {
+          const t = peek();
+          if (t && t.type === "op" && t.value === "union") {
+            consume();
+            const right = parseIntersect();
+            node = { type: "union", left: node, right };
+          } else {
+            break;
+          }
+        }
+        return node;
+      }
+
+      const ast = parseUnion();
+      if (pos !== tokens.length) {
+        throw new Error("Could not parse entire expression. Check your operator order.");
+      }
+      return ast;
+    }
+
+    function evaluateAst(ast, vars) {
+      switch (ast.type) {
+        case "var":
+          return !!vars[ast.name];
+        case "not":
+          return !evaluateAst(ast.child, vars);
+        case "union":
+          return evaluateAst(ast.left, vars) || evaluateAst(ast.right, vars);
+        case "intersect":
+          return evaluateAst(ast.left, vars) && evaluateAst(ast.right, vars);
+        default:
+          throw new Error("Unknown AST node type: " + ast.type);
+      }
+    }
+
+    /***********************
+     * Truth Table Builder *
+     ***********************/
+
+    function buildTruthTable(astL, astR) {
+      const rows = [];
+      const combos = [
+        { A: false, B: false, C: false },
+        { A: false, B: false, C: true },
+        { A: false, B: true, C: false },
+        { A: false, B: true, C: true },
+        { A: true, B: false, C: false },
+        { A: true, B: false, C: true },
+        { A: true, B: true, C: false },
+        { A: true, B: true, C: true }
+      ];
+
+      for (const vars of combos) {
+        const lhs = evaluateAst(astL, vars);
+        const rhs = evaluateAst(astR, vars);
+        rows.push({
+          A: vars.A,
+          B: vars.B,
+          C: vars.C,
+          L: lhs,
+          R: rhs,
+          equal: lhs === rhs
+        });
+      }
+      return rows;
+    }
+
+    /***********************
+     * Venn Diagram Render *
+     ***********************/
+
+    function renderVenn(canvasId, ast, setCount) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !ast) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Clear
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      // Circle positions
+      const r = 80;
+      const centerA = { x: 120, y: 150 };
+      const centerB = { x: 200, y: 150 };
+      const centerC = { x: 160, y: 90 };
+
+      // Prepare pixel data
+      const img = ctx.getImageData(0, 0, w, h);
+      const data = img.data;
+
+      function inCircle(cx, cy, x, y, radius) {
+        const dx = x - cx;
+        const dy = y - cy;
+        return dx * dx + dy * dy <= radius * radius;
+      }
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const A = inCircle(centerA.x, centerA.y, x, y, r);
+          const B = inCircle(centerB.x, centerB.y, x, y, r);
+          const C =
+            setCount === "3" && inCircle(centerC.x, centerC.y, x, y, r);
+
+          const vars = { A, B, C: !!C };
+          const value = evaluateAst(ast, vars);
+
+          const idx = (y * w + x) * 4;
+          if (value) {
+            // Shaded region (soft blue)
+            data[idx + 0] = 96; // R
+            data[idx + 1] = 165; // G
+            data[idx + 2] = 250; // B
+            data[idx + 3] = 170; // Alpha
+          }
+        }
+      }
+
+      ctx.putImageData(img, 0, 0);
+
+      // Draw circle outlines and labels
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#4b5563";
+      ctx.font = "14px system-ui";
+
+      // A
+      ctx.beginPath();
+      ctx.arc(centerA.x, centerA.y, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#111827";
+      ctx.fillText("A", centerA.x - r + 5, centerA.y - r + 15);
+
+      // B
+      ctx.beginPath();
+      ctx.arc(centerB.x, centerB.y, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillText("B", centerB.x + r - 15, centerB.y - r + 15);
+
+      if (setCount === "3") {
+        ctx.beginPath();
+        ctx.arc(centerC.x, centerC.y, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillText("C", centerC.x - 7, centerC.y - r + 15);
+      }
+    }
+
+    /***********************
+     * Helpers: Validation *
+     ***********************/
+
+    function checkParenthesesBalanced(str) {
+      let balance = 0;
+      for (const ch of str) {
+        if (ch === "(") balance++;
+        else if (ch === ")") {
+          balance--;
+          if (balance < 0) return false;
+        }
+      }
+      return balance === 0;
+    }
+
+    /***********************
+     * UI & Main Logic     *
+     ***********************/
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("expressionForm");
+      const lhsInput = document.getElementById("lhsInput");
+      const rhsInput = document.getElementById("rhsInput");
+      const setCountSelect = document.getElementById("setCount");
+      const errorBox = document.getElementById("errorBox");
+      const truthTableBody = document.getElementById("truthTableBody");
+      const lhsPreview = document.getElementById("lhsPreview");
+      const rhsPreview = document.getElementById("rhsPreview");
+      const equivalenceBadge = document.getElementById("equivalenceBadge");
+
+      const toastEl = document.getElementById("liveToast");
+      const toastMessageEl = document.getElementById("toastMessage");
+      const toastInstance = bootstrap.Toast.getOrCreateInstance(toastEl);
+
+      function showToast(message) {
+        toastMessageEl.textContent = message;
+        toastInstance.show();
+      }
+
+      function setInputsValid() {
+        lhsInput.classList.remove("is-invalid");
+        rhsInput.classList.remove("is-invalid");
+      }
+
+      function setInputInvalid(which) {
+        if (which === "lhs") lhsInput.classList.add("is-invalid");
+        if (which === "rhs") rhsInput.classList.add("is-invalid");
+      }
+
+      function renderTruthTable(rows) {
+        truthTableBody.innerHTML = "";
+        rows.forEach((row) => {
+          const tr = document.createElement("tr");
+
+          function tdVal(v) {
+            return v ? "1" : "0";
+          }
+
+          const tdA = document.createElement("td");
+          tdA.textContent = tdVal(row.A);
+
+          const tdB = document.createElement("td");
+          tdB.textContent = tdVal(row.B);
+
+          const tdC = document.createElement("td");
+          tdC.textContent = tdVal(row.C);
+
+          const tdL = document.createElement("td");
+          tdL.textContent = tdVal(row.L);
+
+          const tdR = document.createElement("td");
+          tdR.textContent = tdVal(row.R);
+
+          const tdEq = document.createElement("td");
+          tdEq.textContent = row.equal ? "✓" : "✗";
+          tdEq.className = row.equal ? "text-success fw-semibold" : "text-danger fw-semibold";
+
+          tr.appendChild(tdA);
+          tr.appendChild(tdB);
+          tr.appendChild(tdC);
+          tr.appendChild(tdL);
+          tr.appendChild(tdR);
+          tr.appendChild(tdEq);
+
+          truthTableBody.appendChild(tr);
+        });
+      }
+
+      function updateFromInputs() {
+        const lhsStr = lhsInput.value.trim();
+        const rhsStr = rhsInput.value.trim();
+        const setCount = setCountSelect.value;
+
+        errorBox.style.display = "none";
+        errorBox.textContent = "";
+        equivalenceBadge.style.display = "none";
+        setInputsValid();
+
+        if (!lhsStr || !rhsStr) {
+          showToast("Both LHS and RHS expressions are required.");
+          if (!lhsStr) setInputInvalid("lhs");
+          if (!rhsStr) setInputInvalid("rhs");
+          truthTableBody.innerHTML = "";
+         (lhsPreview.textContent = ""), (rhsPreview.textContent = "");
+          return;
+        }
+
+        // Quick parentheses check
+        if (!checkParenthesesBalanced(lhsStr)) {
+          setInputInvalid("lhs");
+          showToast("LHS: Parentheses are not balanced.");
+          errorBox.textContent = "LHS: Parentheses are not balanced.";
+          errorBox.style.display = "block";
+          truthTableBody.innerHTML = "";
+          lhsPreview.textContent = "";
+          rhsPreview.textContent = "";
+          return;
+        }
+        if (!checkParenthesesBalanced(rhsStr)) {
+          setInputInvalid("rhs");
+          showToast("RHS: Parentheses are not balanced.");
+          errorBox.textContent = "RHS: Parentheses are not balanced.";
+          errorBox.style.display = "block";
+          truthTableBody.innerHTML = "";
+          lhsPreview.textContent = "";
+          rhsPreview.textContent = "";
+          return;
+        }
+
+        try {
+          let astL, astR;
+
+          try {
+            astL = parseExpression(lhsStr);
+          } catch (e) {
+            setInputInvalid("lhs");
+            throw new Error("LHS: " + e.message);
+          }
+
+          try {
+            astR = parseExpression(rhsStr);
+          } catch (e) {
+            setInputInvalid("rhs");
+            throw new Error("RHS: " + e.message);
+          }
+
+          // Render Venn
+          renderVenn("lhsCanvas", astL, setCount);
+          renderVenn("rhsCanvas", astR, setCount);
+
+          // Truth table
+          const rows = buildTruthTable(astL, astR);
+          const filteredRows =
+            setCount === "2" ? rows.filter((r) => r.C === false) : rows;
+
+          renderTruthTable(filteredRows);
+
+          const allEqual = filteredRows.every((row) => row.equal);
+          equivalenceBadge.style.display = "inline-block";
+          if (allEqual) {
+            equivalenceBadge.textContent = "Identity holds for all combinations ✅";
+            equivalenceBadge.className = "badge badge-equal px-3 py-2";
+          } else {
+            equivalenceBadge.textContent = "Not equivalent for all combinations ❌";
+            equivalenceBadge.className = "badge badge-unequal px-3 py-2";
+          }
+
+          lhsPreview.textContent = lhsStr;
+          rhsPreview.textContent = rhsStr;
+        } catch (err) {
+          const msg = err.message || "Invalid expression.";
+          errorBox.textContent = msg;
+          errorBox.style.display = "block";
+          showToast(msg);
+          truthTableBody.innerHTML = "";
+          lhsPreview.textContent = "";
+          rhsPreview.textContent = "";
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        updateFromInputs();
+      });
+
+      // Remove invalid class on typing
+      lhsInput.addEventListener("input", () => lhsInput.classList.remove("is-invalid"));
+      rhsInput.addEventListener("input", () => rhsInput.classList.remove("is-invalid"));
+
+      // Quick Law Badges
+      document.querySelectorAll(".example-badge").forEach((badge) => {
+        badge.addEventListener("click", () => {
+          const lhs = badge.getAttribute("data-lhs");
+          const rhs = badge.getAttribute("data-rhs");
+          lhsInput.value = lhs;
+          rhsInput.value = rhs;
+          updateFromInputs();
+        });
+      });
+
+      // Initial default example
+      lhsInput.value = "(A U B)'";
+      rhsInput.value = "A' n B'";
+      updateFromInputs();
+    });
+  </script>
+</body>
+</html>

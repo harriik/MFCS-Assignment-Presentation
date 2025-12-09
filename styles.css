@@ -11,6 +11,16 @@ body {
     color: #333;
 }
 
+/* Hide blinking cursor on all inputs by default */
+input, textarea {
+    caret-color: transparent;
+}
+
+/* Only show cursor when input is focused and user is actively typing */
+input:focus, textarea:focus {
+    caret-color: auto;
+}
+
 /* Navigation Bar */
 .navbar {
     background: rgba(255, 255, 255, 0.95);
@@ -462,6 +472,39 @@ body {
     width: 600px;
     height: 400px;
     margin: 0 auto;
+}
+
+.venn-2sets {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.venn-3sets {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.venn-3sets svg {
+    width: 100%;
+    height: 400px;
+    display: block;
+    margin: 0 auto;
+}
+
+#venn-3sets-results {
+    margin-top: 1rem;
+}
+
+#venn-3sets-results > div {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 .venn-circle {

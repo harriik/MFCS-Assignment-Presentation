@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFCS Portal - Quick Start</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .setup-section {
+            background: #f9fafb;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        .setup-section h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        .setup-steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        .setup-steps li {
+            counter-increment: step-counter;
+            margin-bottom: 1rem;
+            padding-left: 2.5rem;
+            position: relative;
+            color: #666;
+        }
+        .setup-steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #667eea;
+            color: white;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .warning strong {
+            color: #f59e0b;
+        }
+        .links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 MFCS Learning Portal</h1>
+        <p class="subtitle">Mathematical Foundations of Computer Science</p>
+
+        <div class="warning">
+            <strong>⚠️ Important:</strong> Before using the portal, you must complete the Firebase setup. 
+            Read <strong>SETUP_GUIDE.md</strong> for detailed instructions.
+        </div>
+
+        <div class="cards">
+            <a href="index.html" class="card">
+                <div class="card-icon">👨‍🎓</div>
+                <h2>Student Portal</h2>
+                <p>Access MCQs, resources, and Venn diagram visualizer</p>
+            </a>
+
+            <a href="admin.html" class="card">
+                <div class="card-icon">👨‍🏫</div>
+                <h2>Admin Portal</h2>
+                <p>Upload and manage course resources</p>
+            </a>
+        </div>
+
+        <div class="setup-section">
+            <h3>🚀 Quick Setup Checklist</h3>
+            <ul class="setup-steps">
+                <li>Create Firebase project at console.firebase.google.com</li>
+                <li>Enable Authentication (Email/Password)</li>
+                <li>Enable Firestore Database</li>
+                <li>Enable Cloud Storage</li>
+                <li>Create admin user in Authentication</li>
+                <li>Update firebase-config.js with your credentials</li>
+                <li>Run on local server (not file://)</li>
+                <li>Test admin login and file upload</li>
+            </ul>
+        </div>
+
+        <div class="links">
+            <a href="SETUP_GUIDE.md" class="btn btn-primary" download>📖 Download Setup Guide</a>
+            <a href="README.md" class="btn btn-secondary" download>📄 Download README</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem; color: #666; font-size: 0.9rem;">
+            <p>Need help? Check the SETUP_GUIDE.md file for detailed instructions.</p>
+            <p style="margin-top: 0.5rem;">Made with ❤️ for MFCS Education</p>
+        </div>
+    </div>
+</body>
+</html>

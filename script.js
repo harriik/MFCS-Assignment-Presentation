@@ -158,7 +158,15 @@ const mcqData = {
     ]
 };
 
-// Resources Data Structure
+// Firebase imports
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getFirestore, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+import { firebaseConfig } from './firebase-config.js';
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Resources Data Structure (fallback)
 const resources = {
     setTheory: [
         {
@@ -238,7 +246,44 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeMCQ();
     initializeResources();
     initializeVisualizer();
+    
+    // Remove focus from any input fields on page load
+    blurAllInputs();
+    
+    // Also blur on window load to ensure no cursor appears
+    window.addEventListener('load', function() {
+        blurAllInputs();
+        // Remove focus from any active element
+        if (document.activeElement && document.activeElement !== document.body) {
+            document.activeElement.blur();
+        }
+    });
+    
+    // Remove focus when clicking outside inputs
+    document.addEventListener('click', function(e) {
+        if (!e.target.matches('input, textarea')) {
+            blurAllInputs();
+        }
+    });
+    
+    // Blur inputs after a short delay on page load to catch any late-focusing elements
+    setTimeout(function() {
+        blurAllInputs();
+    }, 100);
 });
+
+function blurAllInputs() {
+    const inputs = document.querySelectorAll('input, textarea');
+    inputs.forEach(input => {
+        if (document.activeElement === input) {
+            input.blur();
+        }
+    });
+    // Also blur the active element if it's an input
+    if (document.activeElement && document.activeElement.matches('input, textarea')) {
+        document.activeElement.blur();
+    }
+}
 
 function initializeNavigation() {
     // MCQ Practice dropdown links
@@ -295,6 +340,9 @@ function showSection(sectionId) {
         targetSection.classList.add('active');
         currentSection = sectionId;
     }
+    
+    // Blur all inputs when switching sections
+    blurAllInputs();
 }
 
 function showMCQSection(topic) {
@@ -382,15 +430,10 @@ function initializeResources() {
     // Resources section is initialized when topic is selected
 }
 
-function loadResources(topic) {
+async function loadResources(topic) {
     const container = document.getElementById('resources-container');
     const title = document.getElementById('resources-title');
     const subtitle = document.getElementById('resources-subtitle');
-
-    if (!resources[topic]) {
-        container.innerHTML = '<p>No resources available for this topic.</p>';
-        return;
-    }
 
     const topicNames = {
         setTheory: 'Set Theory',
@@ -401,27 +444,87 @@ function loadResources(topic) {
     title.textContent = `Resources - ${topicNames[topic]}`;
     subtitle.textContent = `Study materials for ${topicNames[topic]}`;
 
-    container.innerHTML = '';
+    container.innerHTML = '<p>Loading resources...</p>';
 
-    resources[topic].forEach(resource => {
-        const resourceCard = document.createElement('div');
-        resourceCard.className = 'resource-card';
-        resourceCard.innerHTML = `
-            <div class="resource-icon">${resource.icon}</div>
-            <div class="resource-info">
-                <div class="resource-title">${resource.title}</div>
-                <div class="resource-type">${resource.type}</div>
-            </div>
-            <a href="${resource.link}" class="resource-link" target="_blank">View</a>
-        `;
-        container.appendChild(resourceCard);
-    });
+    try {
+        const q = query(collection(db, 'resources'), where('topic', '==', topic));
+        const querySnapshot = await getDocs(q);
+        
+        const firebaseResources = [];
+        querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            firebaseResources.push({
+                title: data.title,
+                type: data.fileType,
+                link: data.downloadURL,
+                icon: data.fileType === 'PDF' ? '📄' : data.fileType === 'PPT' ? '📊' : '📝'
+            });
+        });
+
+        const allResources = [...firebaseResources, ...(resources[topic] || [])];
+        
+        if (allResources.length === 0) {
+            container.innerHTML = '<p>No resources available for this topic.</p>';
+            return;
+        }
+
+        container.innerHTML = '';
+        allResources.forEach(resource => {
+            const resourceCard = document.createElement('div');
+            resourceCard.className = 'resource-card';
+            resourceCard.innerHTML = `
+                <div class="resource-icon">${resource.icon}</div>
+                <div class="resource-info">
+                    <div class="resource-title">${resource.title}</div>
+                    <div class="resource-type">${resource.type}</div>
+                </div>
+                <a href="${resource.link}" class="resource-link" target="_blank">View</a>
+            `;
+            container.appendChild(resourceCard);
+        });
+    } catch (error) {
+        container.innerHTML = '';
+        (resources[topic] || []).forEach(resource => {
+            const resourceCard = document.createElement('div');
+            resourceCard.className = 'resource-card';
+            resourceCard.innerHTML = `
+                <div class="resource-icon">${resource.icon}</div>
+                <div class="resource-info">
+                    <div class="resource-title">${resource.title}</div>
+                    <div class="resource-type">${resource.type}</div>
+                </div>
+                <a href="${resource.link}" class="resource-link" target="_blank">View</a>
+            `;
+            container.appendChild(resourceCard);
+        });
+    }
 }
 
 // Venn Diagram Functions
 function initializeVisualizer() {
     const computeBtn = document.getElementById('compute-btn');
     const resetBtn = document.getElementById('reset-btn');
+    const numSetsSelect = document.getElementById('num-sets');
+
+    if (numSetsSelect) {
+        numSetsSelect.addEventListener('change', function() {
+            const numSets = parseInt(this.value);
+            const setCGroup = document.getElementById('setC-group');
+            const venn2sets = document.getElementById('venn-2sets');
+            const venn3sets = document.getElementById('venn-3sets');
+            
+            if (numSets === 3) {
+                setCGroup.style.display = 'block';
+                venn2sets.style.display = 'none';
+                venn3sets.style.display = 'block';
+            } else {
+                setCGroup.style.display = 'none';
+                venn2sets.style.display = 'block';
+                venn3sets.style.display = 'none';
+            }
+            resetVennDiagram();
+        });
+    }
 
     if (computeBtn) {
         computeBtn.addEventListener('click', computeVennDiagram);
@@ -432,7 +535,7 @@ function initializeVisualizer() {
     }
 
     // Allow Enter key to compute
-    const inputs = ['setA', 'setB', 'universe'];
+    const inputs = ['setA', 'setB', 'setC', 'universe'];
     inputs.forEach(inputId => {
         const input = document.getElementById(inputId);
         if (input) {
@@ -455,6 +558,16 @@ function parseSet(input) {
 }
 
 function computeVennDiagram() {
+    const numSets = parseInt(document.getElementById('num-sets').value);
+    
+    if (numSets === 3) {
+        compute3SetVennDiagram();
+    } else {
+        compute2SetVennDiagram();
+    }
+}
+
+function compute2SetVennDiagram() {
     const setAInput = document.getElementById('setA').value;
     const setBInput = document.getElementById('setB').value;
     const universeInput = document.getElementById('universe').value;
@@ -530,15 +643,105 @@ function computeVennDiagram() {
     });
 }
 
+function compute3SetVennDiagram() {
+    const setAInput = document.getElementById('setA').value;
+    const setBInput = document.getElementById('setB').value;
+    const setCInput = document.getElementById('setC').value;
+    const universeInput = document.getElementById('universe').value;
+
+    const setA = parseSet(setAInput);
+    const setB = parseSet(setBInput);
+    const setC = parseSet(setCInput);
+    const universe = parseSet(universeInput);
+
+    // Validate
+    const aInU = [...setA].every(x => universe.has(x));
+    const bInU = [...setB].every(x => universe.has(x));
+    const cInU = [...setC].every(x => universe.has(x));
+
+    if (!aInU || !bInU || !cInU) {
+        alert('Sets A, B, and C must be subsets of Universe U');
+        return;
+    }
+
+    // Compute all regions
+    const onlyA = new Set([...setA].filter(x => !setB.has(x) && !setC.has(x)));
+    const onlyB = new Set([...setB].filter(x => !setA.has(x) && !setC.has(x)));
+    const onlyC = new Set([...setC].filter(x => !setA.has(x) && !setB.has(x)));
+    const aAndB = new Set([...setA].filter(x => setB.has(x) && !setC.has(x)));
+    const aAndC = new Set([...setA].filter(x => setC.has(x) && !setB.has(x)));
+    const bAndC = new Set([...setB].filter(x => setC.has(x) && !setA.has(x)));
+    const aAndBAndC = new Set([...setA].filter(x => setB.has(x) && setC.has(x)));
+    const union = new Set([...setA, ...setB, ...setC]);
+    const outside = new Set([...universe].filter(x => !union.has(x)));
+
+    // Display results
+    const resultsDiv = document.getElementById('venn-3sets-results');
+    resultsDiv.innerHTML = `
+        <div style="padding: 1rem; background: white; border-radius: 10px; margin-top: 1rem;">
+            <h4 style="margin-bottom: 1rem;">Set Operations:</h4>
+            <div style="display: grid; gap: 0.5rem; font-size: 0.9rem;">
+                <div><strong>Only A:</strong> {${[...onlyA].join(', ') || 'empty'}}</div>
+                <div><strong>Only B:</strong> {${[...onlyB].join(', ') || 'empty'}}</div>
+                <div><strong>Only C:</strong> {${[...onlyC].join(', ') || 'empty'}}</div>
+                <div><strong>A ∩ B (not C):</strong> {${[...aAndB].join(', ') || 'empty'}}</div>
+                <div><strong>A ∩ C (not B):</strong> {${[...aAndC].join(', ') || 'empty'}}</div>
+                <div><strong>B ∩ C (not A):</strong> {${[...bAndC].join(', ') || 'empty'}}</div>
+                <div><strong>A ∩ B ∩ C:</strong> {${[...aAndBAndC].join(', ') || 'empty'}}</div>
+                <div><strong>A ∪ B ∪ C:</strong> {${[...union].join(', ') || 'empty'}}</div>
+                <div><strong>U - (A ∪ B ∪ C):</strong> {${[...outside].join(', ') || 'empty'}}</div>
+            </div>
+        </div>
+    `;
+
+    // Update results panel
+    const resultsContent = document.getElementById('results-content');
+    resultsContent.innerHTML = `
+        <div class="result-item">
+            <div class="result-label">Only A</div>
+            <div class="result-value">{${[...onlyA].join(', ') || 'empty'}}</div>
+        </div>
+        <div class="result-item">
+            <div class="result-label">Only B</div>
+            <div class="result-value">{${[...onlyB].join(', ') || 'empty'}}</div>
+        </div>
+        <div class="result-item">
+            <div class="result-label">Only C</div>
+            <div class="result-value">{${[...onlyC].join(', ') || 'empty'}}</div>
+        </div>
+        <div class="result-item">
+            <div class="result-label">A ∩ B ∩ C</div>
+            <div class="result-value">{${[...aAndBAndC].join(', ') || 'empty'}}</div>
+        </div>
+        <div class="result-item">
+            <div class="result-label">A ∪ B ∪ C</div>
+            <div class="result-value">{${[...union].join(', ') || 'empty'}}</div>
+        </div>
+        <div class="result-item">
+            <div class="result-label">Outside</div>
+            <div class="result-value">{${[...outside].join(', ') || 'empty'}}</div>
+        </div>
+    `;
+}
+
 function resetVennDiagram() {
     document.getElementById('setA').value = '';
     document.getElementById('setB').value = '';
+    document.getElementById('setC').value = '';
     document.getElementById('universe').value = '';
 
-    document.getElementById('content-a').textContent = '';
-    document.getElementById('content-b').textContent = '';
-    document.getElementById('content-intersection').textContent = '';
-    document.getElementById('content-outside').textContent = '';
+    const contentA = document.getElementById('content-a');
+    const contentB = document.getElementById('content-b');
+    const contentIntersection = document.getElementById('content-intersection');
+    const contentOutside = document.getElementById('content-outside');
+    
+    if (contentA) contentA.textContent = '';
+    if (contentB) contentB.textContent = '';
+    if (contentIntersection) contentIntersection.textContent = '';
+    if (contentOutside) contentOutside.textContent = '';
+
+    const venn3setsResults = document.getElementById('venn-3sets-results');
+    if (venn3setsResults) venn3setsResults.innerHTML = '';
 
     document.getElementById('results-content').innerHTML = '';
 }

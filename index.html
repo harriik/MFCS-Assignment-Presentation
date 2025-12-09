@@ -37,7 +37,10 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link" id="visualizer-link">Visualizer</a>
+                    <a href="set_theory.html" class="nav-link">Set Theory Visualizer</a>
+                </li>
+                <li class="nav-item">
+                    <a href="induct.html" class="nav-link">Mathematical Induction</a>
                 </li>
             </ul>
         </div>
@@ -104,6 +107,7 @@
                 </div>
                 <div class="visualizer-wrapper">
                     <div class="visualizer-controls">
+
                         <div class="input-group">
                             <label for="setA">Set A (comma-separated):</label>
                             <input type="text" id="setA" placeholder="e.g., 1, 2, 3, 4, 5">
@@ -112,6 +116,7 @@
                             <label for="setB">Set B (comma-separated):</label>
                             <input type="text" id="setB" placeholder="e.g., 4, 5, 6, 7, 8">
                         </div>
+
                         <div class="input-group">
                             <label for="universe">Universe U (comma-separated):</label>
                             <input type="text" id="universe" placeholder="e.g., 1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
@@ -122,26 +127,30 @@
                         </div>
                     </div>
                     <div class="venn-diagram-container">
-                        <div class="venn-diagram">
-                            <div class="venn-circle circle-a" id="circle-a">
-                                <div class="circle-label">A</div>
-                                <div class="circle-content" id="content-a"></div>
+                        <div class="venn-diagram" id="venn-diagram">
+                            <!-- 2-set diagram -->
+                            <div class="venn-2sets" id="venn-2sets">
+                                <div class="venn-circle circle-a" id="circle-a">
+                                    <div class="circle-label">A</div>
+                                    <div class="circle-content" id="content-a"></div>
+                                </div>
+                                <div class="venn-circle circle-b" id="circle-b">
+                                    <div class="circle-label">B</div>
+                                    <div class="circle-content" id="content-b"></div>
+                                </div>
+                                <div class="venn-intersection" id="intersection">
+                                    <div class="intersection-content" id="content-intersection"></div>
+                                </div>
+                                <div class="venn-outside" id="outside">
+                                    <div class="outside-content" id="content-outside"></div>
+                                </div>
                             </div>
-                            <div class="venn-circle circle-b" id="circle-b">
-                                <div class="circle-label">B</div>
-                                <div class="circle-content" id="content-b"></div>
-                            </div>
-                            <div class="venn-intersection" id="intersection">
-                                <div class="intersection-content" id="content-intersection"></div>
-                            </div>
-                            <div class="venn-outside" id="outside">
-                                <div class="outside-content" id="content-outside"></div>
-                            </div>
+
                         </div>
                     </div>
-                    <div class="legend">
+                    <div class="legend" id="legend">
                         <h3>Legend</h3>
-                        <div class="legend-items">
+                        <div class="legend-items" id="legend-items">
                             <div class="legend-item">
                                 <span class="legend-color" style="background: rgba(74, 144, 226, 0.3);"></span>
                                 <span>A - B (Left circle only)</span>
@@ -176,7 +185,8 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- Use Supabase (FREE) instead of Firebase -->
+    <script type="module" src="supabase-script.js"></script>
 </body>
 </html>
 

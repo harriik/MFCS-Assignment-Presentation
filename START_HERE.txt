@@ -1,0 +1,164 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              🎉 SUPABASE VERSION - NO PAYMENT REQUIRED! 🎉                   ║
+║                                                                              ║
+║                    100% FREE - No Credit Card Needed                         ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+✅ WHAT'S CHANGED:
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Switched from Firebase to Supabase (100% FREE!)
+✅ No payment or credit card required
+✅ Same features - Admin login, file upload, 3-set Venn diagrams
+✅ 500MB free storage
+✅ Unlimited API requests
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 QUICK SETUP (10 MINUTES):
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Create Supabase Account (2 minutes)
+   1. Go to https://supabase.com
+   2. Click "Start your project"
+   3. Sign up with GitHub or Google (FREE!)
+   4. No credit card needed!
+
+STEP 2: Create Project (2 minutes)
+   1. Click "New Project"
+   2. Name: mfcs-portal
+   3. Database Password: (choose & save it!)
+   4. Region: Choose closest
+   5. Click "Create" (wait 2 min)
+
+STEP 3: Get Credentials (1 minute)
+   1. Go to Settings (gear icon) > API
+   2. Copy "Project URL"
+   3. Copy "anon public" key
+   4. Open supabase-config.js
+   5. Paste your values
+
+STEP 4: Setup Database (2 minutes)
+   1. Go to "SQL Editor"
+   2. Click "New query"
+   3. Copy SQL from SUPABASE_SETUP.md
+   4. Click "Run"
+
+STEP 5: Create Storage (1 minute)
+   1. Go to "Storage"
+   2. Click "Create bucket"
+   3. Name: resources
+   4. Public: YES
+   5. Click "Create"
+
+STEP 6: Create Admin User (1 minute)
+   1. Go to "Authentication"
+   2. Click "Add user"
+   3. Email: admin@mfcs.com
+   4. Password: (choose strong one)
+   5. Click "Create"
+
+STEP 7: Test (1 minute)
+   1. Run: python -m http.server 8000
+   2. Open: http://localhost:8000/admin.html
+   3. Login with admin credentials
+   4. Upload a test file
+   5. Check http://localhost:8000/index.html
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 FILES TO USE:
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ SUPABASE_SETUP.md      - Detailed setup guide
+✅ supabase-config.js     - Your credentials (UPDATE THIS!)
+✅ supabase-admin.js      - Admin functionality
+✅ supabase-script.js     - Main app logic
+✅ index.html             - Student portal
+✅ admin.html             - Admin portal
+
+❌ IGNORE THESE (Firebase files):
+   - firebase-config.js
+   - firebase.json
+   - admin.js
+   - script.js
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 FEATURES:
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Admin Login (secure)
+✅ File Upload (PDF, PPT, DOC)
+✅ Cloud Storage (500MB free)
+✅ MCQ Practice
+✅ 2-Set Venn Diagrams
+✅ 3-Set Venn Diagrams (NEW!)
+✅ Responsive Design
+✅ No Payment Required!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🌐 DEPLOYMENT (FREE):
+═══════════════════════════════════════════════════════════════════════════════
+
+Option 1: Netlify (Easiest)
+   1. Go to netlify.com
+   2. Drag & drop your folder
+   3. Done!
+
+Option 2: Vercel
+   1. Go to vercel.com
+   2. Import project
+   3. Deploy
+
+Option 3: GitHub Pages
+   1. Push to GitHub
+   2. Enable Pages
+   3. Done!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 IMPORTANT:
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Read SUPABASE_SETUP.md for detailed instructions
+2. Update supabase-config.js with YOUR credentials
+3. Run SQL query to create database table
+4. Create storage bucket named "resources"
+5. Create admin user in Authentication
+6. Test locally before deploying
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🆘 NEED HELP?
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Read SUPABASE_SETUP.md (step-by-step guide)
+2. Check browser console (F12) for errors
+3. Verify supabase-config.js has correct values
+4. Make sure you ran the SQL query
+5. Confirm storage bucket is created
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 READY TO START!
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Open SUPABASE_SETUP.md
+2. Follow the 7 steps
+3. Test locally
+4. Deploy
+5. Share with students!
+
+Total Time: ~10 minutes
+Cost: $0 (100% FREE!)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                    Made with ❤️ for MFCS Education
+                    No Payment Required - Forever Free!
+
+═══════════════════════════════════════════════════════════════════════════════

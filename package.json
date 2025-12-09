@@ -1,0 +1,19 @@
+{
+  "name": "mfcs-learning-portal",
+  "version": "1.0.0",
+  "description": "MFCS Learning Portal with admin file management and interactive visualizers",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "deploy": "firebase deploy --only hosting"
+  },
+  "keywords": [
+    "education",
+    "mfcs",
+    "learning",
+    "venn-diagram",
+    "mcq"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
